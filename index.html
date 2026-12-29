@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirty-Two Characters: Jason’s 2027 vision board</title>
+<meta name="description" content="Seven photographs of 2027, each captioned on a simulated 16×2 LCD that only holds thirty-two characters.">
+<meta name="theme-color" content="#0e1112">
+<meta property="og:title" content="Thirty-Two Characters">
+<meta property="og:description" content="Jason’s 2027 vision board. Seven scenes, each short enough for a 16×2 LCD.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lianlabs.github.io/vision-2027/">
+<meta property="og:image" content="https://lianlabs.github.io/vision-2027/cover.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="js/lcd.js" defer></script>
+<script src="js/wallpaper.js" defer></script>
+<script src="js/scenes.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/board.js" defer></script>
+</head>
+<body>
+<main class="board">
+  <div class="wall" id="wall">
+    <header class="masthead">
+      <h1><span>Jason,</span> <span>2027</span></h1>
+      <p>The LCD on my Arduino project holds thirty-two characters, so every plan here does too. Pick a photograph.</p>
+      <div class="mast-foot"><span id="tally"></span><button type="button" class="text-button" id="open-about">About and backup</button></div>
+    </header>
+    <!-- Seven scenes are added here by board.js, in calendar order -->
+  </div>
+  <section class="instrument" aria-label="Selected scene">
+    <div class="bezel"><canvas id="lcd" role="img" aria-label=""></canvas></div>
+    <div class="panel" id="panel"></div>
+  </section>
+</main>
+
+<p class="sr-only" id="status" role="status"></p>
+
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog"><button class="text-button close">Close</button></form>
+  <h2 id="about-title">About this board</h2>
+  <p>I programmed an Arduino to read a temperature sensor and print a verdict on a 16×2 LCD: “It’s Cold”, “It’s nice” or “It’s Hot”. This board borrows that display. The photographs run from January to November, cold to warm, and the backlight follows them.</p>
+  <p>I spent last summer as a commissioning engineering intern, where a system needs a check on record before anyone calls it finished. A scene here works the same way. It stays open until I log a date and some proof.</p>
+  <h3>Make it yours</h3>
+  <p>Drag one photograph onto another to swap them, or use <b>Make lead</b>. With a keyboard, the arrow keys change scene and Shift with an arrow key moves the photograph. <b>Rewrite</b> changes any line.</p>
+  <h3>Backup</h3>
+  <p>Your changes are saved in this browser only. Download a copy to keep them or move them to another device.</p>
+  <div class="row">
+    <button type="button" class="button" id="export">Download backup</button>
+    <label class="button file">Restore backup<input type="file" id="import" accept="application/json,.json"></label>
+    <button type="button" class="text-button" id="reset">Erase my changes</button>
+  </div>
+  <p class="message" id="backup-message" role="status"></p>
+  <h3>Credits</h3>
+  <ul class="credits">
+    <li>January: <a href="https://commons.wikimedia.org/wiki/File:Arduino_telephone_caller_ID_unit.jpg">Arduino telephone caller ID unit</a> by Dilshan Jayakody, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, recolored and cropped. It is not my own board. My version of the edited photo carries the same license.</li>
+    <li>August: <a href="https://stocksnap.io/photo/nature-landscape-O4DWC2WG2U">mountain overlook</a> by Hoach Le Dinh, CC0, recolored and cropped.</li>
+    <li>March, May, June, July and November: AI-generated scenes. The people in them are not real.</li>
+    <li>Typeface: Archivo, SIL Open Font License.</li>
+  </ul>
+</dialog>
+
+<noscript><p class="noscript">This board needs JavaScript to draw its display. My seven for 2027: start an engineering internship, catch a real fault on real hardware, get useful work from a local AI model, save part of every paycheck, cook for friends from memory, sleep through finals week and stay somewhere new.</p></noscript>
+</body>
+</html>
